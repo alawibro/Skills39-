@@ -188,6 +188,58 @@ curl http://ansible.gresik.id
 ```
 Webmail: https://int-mail.gresik.id , login `budi` atau `boaz`.
 
+## Bersihkan history & log (opsional, semua VM)
+
+Jalankan di VM mana pun (sebagai root) kalau mau mereset environment sebelum snapshot, atau membersihkan jejak latihan.
+
+### Bash history
+```
+history -c
+history -w
+> ~/.bash_history
+for f in /root/.bash_history /home/*/.bash_history; do
+  [ -f "$f" ] && : > "$f"
+done
+```
+
+Supaya history tidak tersimpan lagi di sesi berikutnya:
+```
+unset HISTFILE
+export HISTSIZE=0
+export HISTFILESIZE=0
+```
+
+### Log sistem (journald & rsyslog)
+```
+journalctl --vacuum-time=1s
+# atau batasi ukuran
+journalctl --vacuum-size=10M
+
+for f in /var/log/syslog /var/log/auth.log /var/log/daemon.log /var/log/kern.log; do
+  [ -f "$f" ] && : > "$f"
+done
+```
+
+### Log login (wtmp, btmp, lastlog)
+```
+: > /var/log/wtmp
+: > /var/log/btmp
+: > /var/log/lastlog
+```
+
+### Cache & file temporer
+```
+apt clean
+rm -rf /tmp/* /var/tmp/*
+```
+
+### Editor
+```
+rm -f ~/.viminfo ~/.nano_history
+```
+
+> Catatan: menghapus `wtmp`/`btmp`/log auth membuat `last`/`lastb` kosong, jadi jangan lakukan ini di VM yang masih mau dicek juri log login-nya. Cocok dipakai di VM latihan yang mau direset/snapshot ulang, bukan di VM yang sedang dinilai.
+
 ## Tafsiran atas soal
 - `int-mail` diizinkan SSH ke DMZ. Soal tidak menyebutnya di bagian firewall, tetapi Ansible di bagian 1.5 membutuhkannya.
 - Web server DMZ memakai DNS 8.8.8.8, karena soal tidak mengizinkan DMZ mengakses DNS di INT.
