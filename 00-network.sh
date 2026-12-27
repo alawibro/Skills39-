@@ -1,6 +1,6 @@
 #!/bin/bash
 # Pakai: bash 00-network.sh fw|int-mail|web-lb|web01|web02|budi-client
-# Cek dulu nama kartu jaringan: ip -br a   (ubah variabel di bawah kalau beda)
+# Cek dulu nama kartu jaringan: ip -br a ubah variabel di bawah kalau beda
 set -e
 WAN=enp0s3; LAN=enp0s8; INT=enp0s9; DMZ=enp0s10   # khusus fw
 NIC=${NIC:-enp0s3}                                # host selain fw
@@ -57,6 +57,6 @@ timedatectl set-timezone Asia/Jakarta
 sed -i '/^127\.0\.1\.1/d' /etc/hosts
 echo "127.0.1.1 $ROLE.gresik.id $ROLE" >> /etc/hosts
 systemctl restart networking
-# DNS sementara supaya apt bisa jalan (fw memakai DNS dari DHCP)
+# DNS sementara supaya apt bisa jalan fw memakai DNS dari DHCP
 [ "$ROLE" = fw ] || echo "nameserver 8.8.8.8" > /etc/resolv.conf
 ip -br a

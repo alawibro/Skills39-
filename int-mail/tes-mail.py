@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uji kirim (587 + STARTTLS) dan terima (993). Jalankan di int-mail."""
+"""Uji kirim 587 + STARTTLS dan terima 993. Jalankan di int-mail."""
 import imaplib, smtplib, ssl, time
 from email.message import EmailMessage
 

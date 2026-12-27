@@ -1,4 +1,4 @@
-# LKS Modul A (Linux) - Debian 13, VirtualBox
+# LKS Modul A Linux - Debian 13, VirtualBox
 
 ## Adapter VirtualBox
 | VM | Adapter |
@@ -10,17 +10,17 @@
 
 Cek nama kartu dengan `ip -br a`. Kalau bukan enp0s3/8/9/10, ubah di `00-network.sh` dan `fw/nftables.conf`.
 
-## Urutan (sebagai root)
-Kerjakan `fw` dulu (adapter NAT-nya biasanya sudah dapat internet): `apt install -y git && git clone <url-repo>`.
+## Urutan sebagai root
+Kerjakan `fw` dulu, adapter NAT-nya biasanya sudah dapat internet: `apt install -y git && git clone https://github.com/alawibro/Skills39-.git && cd Skills39-`.
 
 VM lain **belum punya jaringan**, jadi setelah `fw/01-firewall.sh` selesai, ketik ini dulu di tiap VM
-(ganti IP dan gateway sesuai VM), baru clone:
+ganti IP dan gateway sesuai VM, baru clone:
 ```
 ip link set enp0s3 up
 ip addr add 10.20.30.254/24 dev enp0s3
 ip route add default via 10.20.30.1
 echo "nameserver 8.8.8.8" > /etc/resolv.conf
-apt update && apt install -y git && git clone <url-repo>
+apt update && apt install -y git && git clone https://github.com/alawibro/Skills39-.git && cd Skills39-
 ```
 | VM | IP | Gateway |
 |---|---|---|
@@ -52,22 +52,22 @@ Kalau `fw` di-reboot, isi `/tmp` hilang: jalankan ulang langkah 7 sebelum langka
 
 `02-ldap.sh` menghapus database LDAP lama lalu mengisi ulang.
 
-## Cek akhir (di budi-client)
+## Cek akhir di budi-client
 Sebelum VPN:
 ```
 curl -I https://www.gresik.id            # berhasil
 ping -c2 -W2 10.20.30.254                # gagal
 curl -m3 http://172.16.10.200:8080       # gagal
 ```
-Sesudah VPN (`sudo openvpn --config /etc/openvpn/client/client.ovpn`, buka terminal kedua):
+Sesudah VPN, jalankan `sudo openvpn --config /etc/openvpn/client/client.ovpn` lalu buka terminal kedua:
 ```
 curl -I https://www.int.gresik.id        # ada header via-proxy
 curl -s https://www.int.gresik.id        # ulangi: web01 / web02 bergantian
 curl http://ansible.gresik.id
 ```
-Webmail: https://int-mail.gresik.id (login `budi` atau `boaz`).
+Webmail: https://int-mail.gresik.id , login `budi` atau `boaz`.
 
 ## Tafsiran atas soal
-- `int-mail` diizinkan SSH ke DMZ. Soal tidak menyebutnya di bagian firewall, tetapi Ansible (1.5) butuh.
+- `int-mail` diizinkan SSH ke DMZ. Soal tidak menyebutnya di bagian firewall, tetapi Ansible, 1.5 butuh.
 - Web server DMZ memakai DNS 8.8.8.8, karena soal tidak mengizinkan DMZ mengakses DNS di INT.
 - `PermitRootLogin yes` hanya untuk lab.
