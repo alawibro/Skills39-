@@ -11,7 +11,7 @@ roundcube-core roundcube/database-type select sqlite3
 EOT
 apt update
 apt install -y postfix postfix-ldap dovecot-imapd dovecot-ldap \
-  apache2 php libapache2-mod-php roundcube roundcube-sqlite3
+  apache2 php libapache2-mod-php roundcube roundcube-sqlite3 roundcube-plugins php-ldap php-net-ldap3
 
 getent group vmail >/dev/null || groupadd -g 5000 vmail
 id vmail >/dev/null 2>&1 || useradd -u 5000 -g 5000 -d /var/vmail -s /usr/sbin/nologin vmail
@@ -54,6 +54,17 @@ $config['smtp_host'] = 'tls://int-mail.gresik.id:587';
 $config['smtp_user'] = '%u';
 $config['smtp_pass'] = '%p';
 $config['mail_domain'] = 'gresik.id';
+# alamat email pengguna diambil dari atribut mail di LDAP
+$config['plugins'][] = 'new_user_identity';
+$config['new_user_identity_addressbook'] = 'gresik';
+$config['new_user_identity_match'] = 'uid';
+$config['ldap_public']['gresik'] = [
+    'name' => 'Gresik', 'hosts' => ['127.0.0.1'], 'port' => 389, 'ldap_version' => 3,
+    'bind_dn' => 'uid=svc-mail,ou=services,dc=gresik,dc=id', 'bind_pass' => 'Skills39!',
+    'base_dn' => 'ou=users,dc=gresik,dc=id', 'scope' => 'sub',
+    'filter' => '(objectClass=inetOrgPerson)', 'search_fields' => ['uid', 'mail'],
+    'fieldmap' => ['name' => 'cn', 'email' => 'mail', 'uid' => 'uid'],
+];
 # LKS-SELESAI
 EOT
 DOCROOT=/var/lib/roundcube/public_html

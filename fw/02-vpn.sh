@@ -2,7 +2,7 @@
 # Jalankan setelah int-mail/04-kirim-sertifikat.sh
 set -e
 cd "$(dirname "$0")"
-apt update && apt install -y openvpn
+apt update && apt install -y openvpn ca-certificates
 id budi >/dev/null 2>&1 || useradd -m -s /bin/bash budi
 echo 'budi:Skills39!' | chpasswd
 

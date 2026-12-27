@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 cd "$(dirname "$0")"
-apt update && apt install -y bind9 bind9-utils dnsutils openssh-server
+apt update && apt install -y bind9 bind9-utils bind9-dnsutils openssh-server
 cp bind/named.conf.options bind/named.conf.local /etc/bind/
 cp bind/db.gresik.id bind/db.10.20.30 bind/db.172.16.10 /etc/bind/
 named-checkconf -z

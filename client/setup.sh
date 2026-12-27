@@ -2,7 +2,7 @@
 # Jalankan setelah fw/02-vpn.sh
 set -e
 cd "$(dirname "$0")"
-apt update && apt install -y openvpn sudo openssh-client curl dnsutils ca-certificates
+apt update && apt install -y openvpn sudo openssh-client curl bind9-dnsutils ca-certificates
 
 id budi >/dev/null 2>&1 || useradd -m -s /bin/bash -c "Budi Sudarsono" budi
 echo 'budi:Skills39!' | chpasswd

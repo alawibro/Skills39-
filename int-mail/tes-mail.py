@@ -12,7 +12,7 @@ for dari, ke in (("budi", "boaz"), ("boaz", "budi")):
     subjek = f"tes-{dari}-{int(time.time())}"
     m["From"], m["To"], m["Subject"] = alamat[dari], alamat[ke], subjek
     m.set_content("halo")
-    with smtplib.SMTP(HOST, 587, timeout=15) as s:
+    with smtplib.SMTP(HOST, 587, timeout=60) as s:
         s.starttls(context=ctx)
         s.login(dari, PW)
         s.send_message(m)

@@ -33,6 +33,13 @@ EOT
 fi
 
 HASH=$(slappasswd -s 'Skills39!')
+# pasang password admin langsung, karena debconf tidak menyimpannya
+ldapmodify -Q -Y EXTERNAL -H ldapi:/// <<EOT
+dn: olcDatabase={1}mdb,cn=config
+changetype: modify
+replace: olcRootPW
+olcRootPW: $HASH
+EOT
 ldapadd -x -D cn=admin,dc=gresik,dc=id -w 'Skills39!' <<EOT
 dn: ou=users,dc=gresik,dc=id
 objectClass: organizationalUnit
@@ -68,13 +75,14 @@ cn: mail
 member: uid=boaz,ou=users,dc=gresik,dc=id
 member: uid=budi,ou=users,dc=gresik,dc=id
 
-dn: uid=svcmail,ou=services,dc=gresik,dc=id
-objectClass: account
+dn: uid=svc-mail,ou=services,dc=gresik,dc=id
+objectClass: organizationalRole
+objectClass: uidObject
 objectClass: simpleSecurityObject
-uid: svcmail
-description: Mail Server
+cn: Mail Server
+uid: svc-mail
 userPassword: $HASH
 EOT
 
-ldapsearch -x -LLL -D uid=svcmail,ou=services,dc=gresik,dc=id -w 'Skills39!' \
+ldapsearch -x -LLL -D uid=svc-mail,ou=services,dc=gresik,dc=id -w 'Skills39!' \
   -b ou=users,dc=gresik,dc=id '(memberOf=cn=mail,ou=groups,dc=gresik,dc=id)' uid mail

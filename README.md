@@ -10,6 +10,8 @@
 
 Cek nama kartu dengan `ip -br a`. Kalau bukan enp0s3/8/9/10, ubah di `00-network.sh` dan `fw/nftables.conf`.
 
+**Penting:** tiap VM harus punya akun biasa bernama `user` dengan password `Skills39!`, dibuat saat instal Debian. Langkah 7 dan 14 menyalin sertifikat lewat akun itu.
+
 ## Urutan sebagai root
 Kerjakan `fw` dulu, adapter NAT-nya biasanya sudah dapat internet: `apt install -y git && git clone https://github.com/alawibro/Skills39-.git && cd Skills39-`.
 
