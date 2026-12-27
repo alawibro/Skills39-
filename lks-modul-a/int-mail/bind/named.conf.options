@@ -1,0 +1,10 @@
+options {
+    directory "/var/cache/bind";
+    listen-on { any; };
+    listen-on-v6 { none; };
+    recursion yes;
+    allow-query { any; };
+    allow-recursion { 127.0.0.0/8; 10.20.30.0/24; 172.16.10.0/24; 192.168.1.0/24; 10.0.10.0/24; };
+    forwarders { 8.8.8.8; 1.1.1.1; };
+    dnssec-validation no;
+};

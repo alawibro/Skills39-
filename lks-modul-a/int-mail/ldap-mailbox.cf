@@ -1,0 +1,9 @@
+server_host = ldap://127.0.0.1
+version = 3
+bind = yes
+bind_dn = uid=svcmail,ou=services,dc=gresik,dc=id
+bind_pw = Skills39!
+search_base = ou=users,dc=gresik,dc=id
+query_filter = (&(mail=%s)(memberOf=cn=mail,ou=groups,dc=gresik,dc=id))
+result_attribute = uid
+result_format = %s/Maildir/

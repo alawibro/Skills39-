@@ -1,0 +1,64 @@
+---
+- name: Virtual host ansible.gresik.id
+  hosts: web
+  tasks:
+    - name: Instal Apache2
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Pastikan listen port 80
+      ansible.builtin.lineinfile:
+        path: /etc/apache2/ports.conf
+        regexp: '^Listen 80$'
+        line: Listen 80
+      notify: restart apache2
+
+    - name: Folder web
+      ansible.builtin.file:
+        path: /var/www/ansible
+        state: directory
+        mode: "0755"
+
+    - name: Halaman
+      ansible.builtin.copy:
+        dest: /var/www/ansible/index.html
+        content: "<h1>Hello from ansible.gresik.id</h1>\n"
+        mode: "0644"
+
+    - name: Konfigurasi virtual host
+      ansible.builtin.copy:
+        dest: /etc/apache2/sites-available/ansible.conf
+        mode: "0644"
+        content: |
+          <VirtualHost *:80>
+              ServerName ansible.gresik.id
+              DocumentRoot /var/www/ansible
+          </VirtualHost>
+      notify: restart apache2
+
+    - name: Aktifkan vhost
+      ansible.builtin.command: a2ensite ansible
+      args:
+        creates: /etc/apache2/sites-enabled/ansible.conf
+      notify: restart apache2
+
+    - name: Matikan vhost bawaan
+      ansible.builtin.command: a2dissite 000-default
+      args:
+        removes: /etc/apache2/sites-enabled/000-default.conf
+      notify: restart apache2
+
+    - name: Apache aktif
+      ansible.builtin.service:
+        name: apache2
+        enabled: true
+        state: started
+
+  handlers:
+    - name: restart apache2
+      ansible.builtin.service:
+        name: apache2
+        state: restarted

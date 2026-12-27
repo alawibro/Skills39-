@@ -1,0 +1,15 @@
+$TTL 3600
+@   IN  SOA int-mail.gresik.id. admin.gresik.id. ( 2026122801 3600 900 604800 300 )
+@   IN  NS  int-mail.gresik.id.
+@   IN  MX  10 int-mail.gresik.id.
+
+www       IN  A      192.168.1.1
+fw        IN  A      192.168.1.1
+int-mail  IN  A      10.20.30.254
+web-lb    IN  A      172.16.10.100
+web01     IN  A      172.16.10.200
+web02     IN  A      172.16.10.254
+ansible   IN  A      172.16.10.254
+
+ldap      IN  CNAME  int-mail.gresik.id.
+www.int   IN  CNAME  web-lb.gresik.id.

@@ -1,0 +1,11 @@
+---
+- name: Buat user1 sampai user10
+  hosts: web
+  tasks:
+    - name: Buat pengguna lokal
+      ansible.builtin.user:
+        name: "user{{ item }}"
+        password: "{{ 'Skills39!' | password_hash('sha512', 'gresiksalt') }}"
+        create_home: true
+        shell: /bin/bash
+      loop: "{{ range(1, 11) | list }}"
